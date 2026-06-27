@@ -1,0 +1,56 @@
+/* You can add global styles to this file, and also import other style files */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.main-container{
+    padding-top: 100px;    
+    padding-right: 15px;
+    padding-left: 15px;
+    padding-bottom: 100px;
+    margin-right: auto;
+    margin-left: auto;
+    overflow: hidden;
+}
+
+.footer{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    text-align: center;
+}
+
+.centralizada,
+.centralizada * {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.space-between-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.nao-centralizada,
+.centralizada .nao-centralizada,
+.centralizada .nao-centralizada * {
+  text-align: left;
+  vertical-align: top;
+}
+
+.produto-inativo td {
+  color: red;
+}
+
+.produto-ativo td {
+  color: black;
+}

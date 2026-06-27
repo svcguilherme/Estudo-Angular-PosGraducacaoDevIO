@@ -1,0 +1,42 @@
+<div class="container centralizada">
+    <h3>Cadastro de Produtos</h3>
+    <hr/>
+    <div class="nao-centralizada">
+        <button class="btn btn-info" (click)="abrirModal()">Novo Produto</button>
+    </div>
+    <hr/>
+    <div class="nao-centralizada mb-3">
+        <input class="form-control" type="text" [(ngModel)]="termoBusca" placeholder="Buscar por código ou descrição...">
+    </div>
+    <hr/>
+    <table class="table centralizada">
+        <thead class="">
+            <th>Foto</th>
+            <th>Código</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+            <th>Ação</th>
+        </thead>
+        <tbody>
+            @for (item of produtosFiltrados; track $index) {
+                <tr [ngClass]="{'produto-ativo': item.ativo, 'produto-inativo': !item.ativo}">
+                    <td>{{item.imagem}}</td>
+                    <td>{{item.codigo}}</td>
+                    <td>{{item.descricao}}</td>
+                    <td>{{item.preco}}</td>
+                    <td>{{item.quantidade}}</td>
+                    <td class="space-between-buttons">
+                        <button class="btn btn-info space-between-buttons" (click)='mudaStatus(item.id)'>{{ item.ativo ? 'Desativar' : 'Ativar' }}</button>
+                        <button class="btn btn-warning space-between-buttons" (click)="abrirModal(item)"> Editar </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <app-produto-form
+        [produto]="produtoSelecionado"
+        (salvar)="onSalvar($event)"
+        (fechar)="fecharModal()">
+    </app-produto-form>
+</div>

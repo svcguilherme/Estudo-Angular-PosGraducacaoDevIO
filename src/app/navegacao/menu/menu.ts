@@ -1,0 +1,13 @@
+import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-menu',
+  imports: [RouterLink],
+  templateUrl: './menu.html',
+  styles: ``,
+})
+export class Menu 
+{
+    protected readonly title = signal('Estudo Angular');
+}
